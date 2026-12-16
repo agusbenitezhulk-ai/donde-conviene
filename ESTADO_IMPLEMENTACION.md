@@ -19,12 +19,13 @@ El código activo está en el repositorio privado [D-nde-conviene-2](https://git
 - Persistencia local del carrito y presupuesto en el dispositivo.
 - Consulta de productos, comercios y precios aprobados desde tablas Supabase con prefijo `dc_`.
 - Envío de aportes de precios, propuestas de productos y comercios a revisión.
-- Foto de producto con vista previa local, validación de imagen y tamaño, y formulario de propuesta asistida manualmente; no se envía la foto ni se realiza reconocimiento IA todavía.
+- Foto de producto con validación JPG/PNG/WebP y tamaño máximo de 8 MB, vista previa, identificación con Gemini a través de una Supabase Edge Function y revisión/edición humana de los campos sugeridos. La foto solo se envía a Gemini al tocar Identificar con IA; no se guarda en Storage ni se adjunta al catálogo.
+- La Edge Function valida sesión Supabase, mantiene la clave Gemini en secretos del servidor y limita inicialmente a 10 análisis por usuario/hora. Su activación requiere migración SQL, habilitar Anonymous Sign-Ins, guardar `GEMINI_API_KEY` y desplegar la función.
 - Panel privado de moderación de precios, productos y comercios con Supabase Auth, control de administradores mediante `dc_admins` y acciones de aprobar/rechazar. Requiere ejecutar la migración y registrar el primer administrador.
 - Build automatizado con GitHub Actions.
 
 ## No confundir con terminado
-- El reconocimiento de productos con IA a partir de fotos todavía no está implementado; la foto actual queda local y sirve como referencia para completar la propuesta manualmente.
+- El código de identificación por IA está preparado, pero todavía no está activo en Supabase hasta completar los pasos de `supabase/ACTIVAR_IDENTIFICACION_IA.md`.
 - No hay lectura automática de tickets.
 - El script `supabase/seed_catalog_ar.sql` prepara 24 productos aprobados, sin precios ni comercios ficticios; debe ejecutarse manualmente después del esquema.
 - El panel administrativo está en el código, pero requiere ejecutar `supabase/admin_moderation.sql`, crear el usuario y registrar su UUID en `dc_admins` antes de poder usarlo.
