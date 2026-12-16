@@ -8,7 +8,7 @@ El código activo está en el repositorio privado [D-nde-conviene-2](https://git
 ## Implementado en el prototipo
 - Interfaz web React + TypeScript + Vite.
 - Búsqueda de productos por nombre, marca y código de barras.
-- Escaneo de códigos con ZXing y entrada manual alternativa.
+- Escaneo de códigos con ZXing y entrada manual alternativa; si el código es desconocido, la propuesta de producto se abre con ese código precargado.
 - Carrito con altas desde catálogo y alta manual de productos.
 - Calculadora en tiempo real: precio unitario, cantidad decimal, subtotales y total estimado.
 - Identificación de precios de hasta 7 días como recientes; los más antiguos se marcan desactualizados y no se precargan al carrito.
