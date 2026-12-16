@@ -1,8 +1,10 @@
 # ¿Dónde Conviene?
 
-Aplicación para identificar productos mientras se compra, comparar precios y saber cuánto se lleva gastado antes de llegar a la caja, con una base de precios alimentada por la comunidad. Lanzamiento inicial orientado a Latinoamérica.
+Aplicación para identificar productos mientras se compra, comparar precios y saber cuánto se lleva gastado antes de llegar a la caja, con una base de precios alimentada por la comunidad.
 
-**Estado (16/12/2026):** etapa de definición y documentación. No hay código implementado en este repositorio.
+**Lanzamiento confirmado:** Argentina, comenzando por supermercados. La expansión prevista incorpora ferreterías y luego otros rubros y países de Latinoamérica.
+
+**Estado del repositorio (16/12/2026):** contiene documentación del producto; todavía no contiene el código de la aplicación. No confundir este repositorio documental con otros proyectos del usuario.
 
 ## Documentación
 
@@ -14,31 +16,32 @@ Aplicación para identificar productos mientras se compra, comparar precios y sa
 | [Hoja de ruta](HOJA_DE_RUTA.md) | Etapas, MVP, pruebas y expansión |
 | [Arquitectura técnica](ARQUITECTURA_TECNICA.md) | Arquitectura, datos, IA y seguridad recomendadas |
 | [Decisiones y pendientes](DECISIONES_Y_PENDIENTES.md) | Registro de decisiones, propuestas y pendientes |
+| [Plan de construcción](PLAN_DE_CONSTRUCCION.md) | Orden de implementación para llegar a una primera versión funcional |
 
-## Cómo leer los estados
+## Estados
 
-- **CONFIRMADO:** decidido por el responsable del proyecto.
+- **CONFIRMADO:** decisión tomada por el responsable del proyecto.
 - **PROPUESTO:** recomendación todavía no aprobada.
 - **PENDIENTE DE DEFINICIÓN:** falta decidirlo.
-- **IMPLEMENTADO:** existe y hay evidencia. Hoy nada está en este estado.
+- **IMPLEMENTADO:** existe y fue verificado. No marcar funcionalidades como implementadas sin evidencia.
 
-## CONTEXTO PARA CONTINUAR
+## Resumen del producto
 
-**Qué es.** ¿Dónde Conviene? es una aplicación en la que el usuario fotografía o escanea productos en un supermercado o ferretería, los suma a una calculadora de carrito y compara precios. La comunidad aporta precios que benefician a todos.
+- Acceso abierto para todos los usuarios.
+- Reconocimiento de productos mediante fotografías e IA.
+- Lectura de códigos de barras.
+- Búsqueda y comparación de precios.
+- Calculadora de carrito en tiempo real durante la compra.
+- Aportes comunitarios de precios para enriquecer la información disponible para todos.
+- Modelo comercial mixto con control: publicidad y monetización comercial.
+- Comercios: registro abierto con aprobación; autogestión y venta directa.
+- Equipo comercial: vendedores propios y representantes independientes, ambos con registro abierto y aprobación.
+- Comisiones recurrentes mientras el comercio siga activo, con porcentajes diferenciados por producto y servicio y liquidación mensual.
 
-**Qué problema resuelve.** No saber cuánto se lleva gastado hasta llegar a la caja ni dónde conviene comprar cada producto.
+## Reglas para continuar
 
-**Funcionalidades definidas.** Reconocimiento por foto con IA, lectura de códigos de barras, búsqueda y comparación de precios, calculadora de carrito, aportes comunitarios. El detalle y su estado está en [FUNCIONALIDADES.md](FUNCIONALIDADES.md).
-
-**Modelo comercial elegido.** Mixto y con control: publicidad y monetización comercial; comercios con registro abierto y aprobación; autogestión más venta directa; vendedores propios y representantes independientes; comisiones recurrentes mientras el comercio siga activo, con porcentajes según producto y servicio y liquidación mensual. Sin porcentajes ni importes definidos.
-
-**Decisiones pendientes.** Principales: país y rubro inicial, plataforma, método de registro, validación de precios, qué se cobra a los comercios y porcentajes de comisión. Lista completa en [DECISIONES_Y_PENDIENTES.md](DECISIONES_Y_PENDIENTES.md).
-
-**Próximo paso (PROPUESTO).** Definir país, rubro y plataforma del MVP; después, construir un prototipo del recorrido principal: escanear un código de barras, ingresar o confirmar el precio y ver el total del carrito.
-
-**Reglas para quien continúe (persona o IA).**
 1. No tratar propuestas como decisiones aprobadas.
-2. No fijar precios, porcentajes ni presupuestos sin autorización.
+2. No inventar precios, porcentajes, presupuestos ni proveedores.
 3. No marcar nada como IMPLEMENTADO sin evidencia.
 4. Mantener la documentación en español.
-5. No mezclar este proyecto con otros repositorios.
+5. No mezclar ¿Dónde Conviene? con otros proyectos o repositorios.
