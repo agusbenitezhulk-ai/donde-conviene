@@ -63,8 +63,9 @@ export default function App() {
   const startScanner = async () => {
     setShowScanner(true);
     try {
+      await new Promise(resolve => setTimeout(resolve, 80));
       const reader = new BrowserMultiFormatReader();
-      const devices = await BrowserMultiFormatReader.listVideoInputDevices();
+      const devices = await reader.listVideoInputDevices();
       const deviceId = devices[devices.length - 1]?.deviceId;
       const controls = await reader.decodeFromVideoDevice(deviceId, videoRef.current!, (result) => { if (result) lookupBarcode(result.getText()); });
       controlsRef.current = controls;
