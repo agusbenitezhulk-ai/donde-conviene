@@ -4,7 +4,7 @@ Aplicación para identificar productos mientras se compra, comparar precios y sa
 
 **Lanzamiento confirmado:** Argentina, comenzando por supermercados. La expansión prevista incorpora ferreterías y luego otros rubros y países de Latinoamérica.
 
-**Estado del repositorio (16/12/2026):** contiene documentación del producto; todavía no contiene el código de la aplicación. No confundir este repositorio documental con otros proyectos del usuario.
+**Estado del repositorio (16/12/2026):** documentación del producto y una base inicial de aplicación web en React + TypeScript. La interfaz de trabajo está en `src/`; todavía no es una versión de producción ni tiene backend compartido. No confundir este proyecto con otros repositorios del usuario.
 
 ## Documentación
 
