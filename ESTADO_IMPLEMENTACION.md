@@ -19,13 +19,15 @@ El código activo está en el repositorio privado [D-nde-conviene-2](https://git
 - Persistencia local del carrito y presupuesto en el dispositivo.
 - Consulta de productos, comercios y precios aprobados desde tablas Supabase con prefijo `dc_`.
 - Envío de aportes de precios, propuestas de productos y comercios a revisión.
+- Foto de producto con vista previa local, validación de imagen y tamaño, y formulario de propuesta asistida manualmente; no se envía la foto ni se realiza reconocimiento IA todavía.
+- Panel privado de moderación de precios, productos y comercios con Supabase Auth, control de administradores mediante `dc_admins` y acciones de aprobar/rechazar. Requiere ejecutar la migración y registrar el primer administrador.
 - Build automatizado con GitHub Actions.
 
 ## No confundir con terminado
-- La carga de una foto existe como selección de archivo, pero el reconocimiento con IA todavía no está implementado.
+- El reconocimiento de productos con IA a partir de fotos todavía no está implementado; la foto actual queda local y sirve como referencia para completar la propuesta manualmente.
 - No hay lectura automática de tickets.
 - El script `supabase/seed_catalog_ar.sql` prepara 24 productos aprobados, sin precios ni comercios ficticios; debe ejecutarse manualmente después del esquema.
-- La moderación se hace manualmente desde Supabase; todavía no hay panel administrativo.
+- El panel administrativo está en el código, pero requiere ejecutar `supabase/admin_moderation.sql`, crear el usuario y registrar su UUID en `dc_admins` antes de poder usarlo.
 - El SQL de `supabase/schema.sql` aún debe ejecutarse manualmente en el proyecto compartido `turnos-barberias`; el código compilado no significa que la base remota ya esté preparada.
 - Falta probar el flujo completo con cámara, dispositivos reales, permisos RLS y datos remotos.
 
