@@ -12,7 +12,7 @@ El código activo está en el repositorio privado [D-nde-conviene-2](https://git
 - Carrito con altas desde catálogo y alta manual de productos.
 - Calculadora en tiempo real: precio unitario, cantidad decimal, subtotales y total estimado.
 - Identificación de precios de hasta 7 días como recientes; los más antiguos se marcan desactualizados y no se precargan al carrito.
-- Comparación normalizada por kilo/litro cuando la presentación lo permite.
+- Comparación normalizada por kilo/litro cuando la presentación lo permite y destaque del menor precio reciente.
 - Estados de carga, error y reintento del catálogo compartido.
 - Edición y eliminación de líneas, vaciado del carrito.
 - Presupuesto opcional con saldo restante / exceso.
