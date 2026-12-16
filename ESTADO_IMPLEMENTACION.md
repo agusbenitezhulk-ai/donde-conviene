@@ -19,6 +19,9 @@ El código activo está en el repositorio privado [D-nde-conviene-2](https://git
 - Persistencia local del carrito y presupuesto en el dispositivo.
 - Consulta de productos, comercios y precios aprobados desde tablas Supabase con prefijo `dc_`.
 - Envío de aportes de precios, propuestas de productos y comercios a revisión.
+- Fecha real de observación en los aportes manuales y desde tickets.
+- Migración `price_quality.sql`: bloquea duplicados exactos pendientes o aprobados para el mismo producto, comercio normalizado, moneda, día local argentino y precio; no bloquea nuevos aportes si el anterior fue rechazado.
+- Señales en la comparación para precios con más de 7 días, posibles duplicados históricos y variaciones mayores al doble o menores a la mitad de la mediana reciente. Las señales son advertencias, no rechazos automáticos.
 - Foto de producto con validación JPG/PNG/WebP y tamaño máximo de 8 MB, vista previa, identificación con Gemini a través de una Supabase Edge Function y revisión/edición humana de los campos sugeridos. La foto solo se envía a Gemini al tocar Identificar con IA; no se guarda en Storage ni se adjunta al catálogo.
 - La Edge Function valida sesión Supabase, mantiene la clave Gemini en secretos del servidor y limita a 10 análisis combinados por usuario/hora.
 - Lectura de tickets con IA: extracción de comercio, fecha, líneas, cantidades y precios; exclusión explícita de datos personales, revisión humana, vínculo obligatorio con productos aprobados y envío como precios pendientes de moderación. La primera versión solo acepta aportes en ARS y no almacena las fotos.
@@ -28,7 +31,7 @@ El código activo está en el repositorio privado [D-nde-conviene-2](https://git
 
 ## No confundir con terminado
 - Los flujos de identificación de producto y lectura de tickets están preparados en el código, pero todavía no están activos en Supabase hasta completar los pasos de `supabase/ACTIVAR_IDENTIFICACION_IA.md`.
-- No hay lectura automática de tickets.
+- La migración `supabase/price_quality.sql` también debe ejecutarse manualmente después de `schema.sql`; no se ha aplicado en la base remota.
 - El script `supabase/seed_catalog_ar.sql` prepara 24 productos aprobados, sin precios ni comercios ficticios; debe ejecutarse manualmente después del esquema.
 - El panel administrativo está en el código, pero requiere ejecutar `supabase/admin_moderation.sql`, crear el usuario y registrar su UUID en `dc_admins` antes de poder usarlo.
 - El SQL de `supabase/schema.sql` aún debe ejecutarse manualmente en el proyecto compartido `turnos-barberias`; el código compilado no significa que la base remota ya esté preparada.
