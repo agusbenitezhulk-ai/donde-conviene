@@ -8,10 +8,10 @@ type PriceEntry = { id: string; productId: string; store: string; price: number;
 
 const products: Product[] = [
   { id: 'p1', name: 'Leche entera', brand: 'La Serenísima', barcode: '7790742001201', unit: '1 litro', category: 'Lácteos' },
-  { id: 'p2', name: 'Aceite de girasol', brand: 'Cocinero', barcode: '779007 કં', unit: '900 ml', category: 'Almacén' },
+  { id: 'p2', name: 'Aceite de girasol', brand: 'Cocinero', barcode: '7790070410109', unit: '900 ml', category: 'Almacén' },
   { id: 'p3', name: 'Yerba mate', brand: 'Playadito', barcode: '7793704000012', unit: '1 kg', category: 'Almacén' },
   { id: 'p4', name: 'Arroz largo fino', brand: 'Gallo', barcode: '7790070410208', unit: '1 kg', category: 'Almacén' },
-  { id: 'p5', name: 'Azúcar', brand: 'Ledesma', barcode: '779 ખ', unit: '1 kg', category: 'Almacén' },
+  { id: 'p5', name: 'Azúcar', brand: 'Ledesma', barcode: '7790070400011', unit: '1 kg', category: 'Almacén' },
   { id: 'p6', name: 'Detergente', brand: 'Ala', barcode: '7791290012345', unit: '500 ml', category: 'Limpieza' }
 ];
 // Valores ficticios para demostrar la interfaz. No representan precios vigentes de comercios.
