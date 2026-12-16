@@ -20,12 +20,14 @@ El código activo está en el repositorio privado [D-nde-conviene-2](https://git
 - Consulta de productos, comercios y precios aprobados desde tablas Supabase con prefijo `dc_`.
 - Envío de aportes de precios, propuestas de productos y comercios a revisión.
 - Foto de producto con validación JPG/PNG/WebP y tamaño máximo de 8 MB, vista previa, identificación con Gemini a través de una Supabase Edge Function y revisión/edición humana de los campos sugeridos. La foto solo se envía a Gemini al tocar Identificar con IA; no se guarda en Storage ni se adjunta al catálogo.
-- La Edge Function valida sesión Supabase, mantiene la clave Gemini en secretos del servidor y limita inicialmente a 10 análisis por usuario/hora. Su activación requiere migración SQL, habilitar Anonymous Sign-Ins, guardar `GEMINI_API_KEY` y desplegar la función.
+- La Edge Function valida sesión Supabase, mantiene la clave Gemini en secretos del servidor y limita a 10 análisis combinados por usuario/hora.
+- Lectura de tickets con IA: extracción de comercio, fecha, líneas, cantidades y precios; exclusión explícita de datos personales, revisión humana, vínculo obligatorio con productos aprobados y envío como precios pendientes de moderación. La primera versión solo acepta aportes en ARS y no almacena las fotos.
+- La activación de ambos flujos requiere `ai_photo_setup.sql` y `receipt_setup.sql`, habilitar Anonymous Sign-Ins, guardar `GEMINI_API_KEY` y desplegar las funciones `identify-product` e `identify-ticket`.
 - Panel privado de moderación de precios, productos y comercios con Supabase Auth, control de administradores mediante `dc_admins` y acciones de aprobar/rechazar. Requiere ejecutar la migración y registrar el primer administrador.
 - Build automatizado con GitHub Actions.
 
 ## No confundir con terminado
-- El código de identificación por IA está preparado, pero todavía no está activo en Supabase hasta completar los pasos de `supabase/ACTIVAR_IDENTIFICACION_IA.md`.
+- Los flujos de identificación de producto y lectura de tickets están preparados en el código, pero todavía no están activos en Supabase hasta completar los pasos de `supabase/ACTIVAR_IDENTIFICACION_IA.md`.
 - No hay lectura automática de tickets.
 - El script `supabase/seed_catalog_ar.sql` prepara 24 productos aprobados, sin precios ni comercios ficticios; debe ejecutarse manualmente después del esquema.
 - El panel administrativo está en el código, pero requiere ejecutar `supabase/admin_moderation.sql`, crear el usuario y registrar su UUID en `dc_admins` antes de poder usarlo.
