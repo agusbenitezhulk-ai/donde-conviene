@@ -28,14 +28,16 @@ El código activo está en el repositorio privado [D-nde-conviene-2](https://git
 - La activación de ambos flujos requiere `ai_photo_setup.sql` y `receipt_setup.sql`, habilitar Anonymous Sign-Ins, guardar `GEMINI_API_KEY` y desplegar las funciones `identify-product` e `identify-ticket`.
 - Panel privado de moderación de precios, productos y comercios con Supabase Auth, control de administradores mediante `dc_admins` y acciones de aprobar/rechazar. Requiere ejecutar la migración y registrar el primer administrador.
 - Build automatizado con GitHub Actions.
+- Comparación geográfica opcional de sucursales: `supabase/store_geolocation.sql` agrega latitud/longitud nullable a `dc_stores`; no inventa coordenadas ni modifica Barberías. Al proponer un comercio, el usuario físicamente presente puede capturar la ubicación de la sucursal, que queda pendiente de moderación. En la ficha de producto se puede activar voluntariamente la ubicación del dispositivo para ordenar sucursales por cercanía y mostrar kilómetros en línea recta. Sin ubicación del usuario se mantiene la comparación por precio. No se calculan rutas ni costos de traslado.
+
 
 ## No confundir con terminado
 - Los flujos de identificación de producto y lectura de tickets están preparados en el código, pero todavía no están activos en Supabase hasta completar los pasos de `supabase/ACTIVAR_IDENTIFICACION_IA.md`.
-- La migración `supabase/price_quality.sql` también debe ejecutarse manualmente después de `schema.sql`; no se ha aplicado en la base remota.
+- Las migraciones `supabase/price_quality.sql` y `supabase/store_geolocation.sql` también deben ejecutarse manualmente después de `schema.sql`; no se han aplicado en la base remota.
 - El script `supabase/seed_catalog_ar.sql` prepara 24 productos aprobados, sin precios ni comercios ficticios; debe ejecutarse manualmente después del esquema.
 - El panel administrativo está en el código, pero requiere ejecutar `supabase/admin_moderation.sql`, crear el usuario y registrar su UUID en `dc_admins` antes de poder usarlo.
 - El SQL de `supabase/schema.sql` aún debe ejecutarse manualmente en el proyecto compartido `turnos-barberias`; el código compilado no significa que la base remota ya esté preparada.
-- Falta probar el flujo completo con cámara, dispositivos reales, permisos RLS y datos remotos.
+- Falta probar el flujo completo con cámara, dispositivos reales, permisos RLS y datos remotos. La comparación geográfica requiere sucursales con coordenadas reales aprobadas; todavía no se cargaron ubicaciones.
 
 ## Criterio de avance
 El bloque calculadora/carrito se considera funcional a nivel de prototipo y representa aproximadamente el primer 30% del alcance del MVP. El producto todavía no está listo para lanzamiento público hasta completar backend remoto, catálogo, pruebas y seguridad.
